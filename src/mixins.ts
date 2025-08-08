@@ -1,201 +1,18 @@
 import { proxyMix, softMixProtos } from './proxy';
-import { Class, Longest } from './types'; // TODO: need something more than just Longest: also forces all to be subset of longest
+import { Class, CtorArgsOf, InstanceTypeOf, StaticTypeOf } from './types'; // TODO: need something more than just Longest: also forces all to be subset of longest
 import { settings } from './settings';
 import { copyProps, hardMixProtos } from './util';
 import { directDecoratorSearch, deepDecoratorSearch, PropertyAndMethodDecorators } from './decorator';
 import { registerMixins } from './mixin-tracking';
 
-function Mixin<
-	A extends any[], I1, S1
->(
-	c1: Class<A, I1, S1>,
-): Class<
-	A,
-	I1,
-	S1
->;
+type Mixin<T extends Class[]> =
+	Class<
+		CtorArgsOf<T>,
+		InstanceTypeOf<T>,
+		StaticTypeOf<T>
+	>;
 
-function Mixin<
-	A1 extends any[], I1, S1,
-	A2 extends any[], I2, S2,
->(
-	c1: Class<A1, I1, S1>,
-	c2: Class<A2, I2, S2>,
-): Class<
-	Longest<A1, A2>,
-	I1 & I2,
-	S1 & S2
->;
-
-function Mixin<
-	A1 extends any[], I1, S1,
-	A2 extends any[], I2, S2,
-	A3 extends any[], I3, S3,
->(
-	c1: Class<A1, I1, S1>,
-	c2: Class<A2, I2, S2>,
-	c3: Class<A3, I3, S3>,
-): Class<
-	Longest<A1, A2, A3>,
-	I1 & I2 & I3,
-	S1 & S2 & S3
->;
-
-function Mixin<
-	A1 extends any[], I1, S1,
-	A2 extends any[], I2, S2,
-	A3 extends any[], I3, S3,
-	A4 extends any[], I4, S4,
->(
-	c1: Class<A1, I1, S1>,
-	c2: Class<A2, I2, S2>,
-	c3: Class<A3, I3, S3>,
-	c4: Class<A4, I4, S4>,
-): Class<
-	Longest<A1, A2, A3, A4>,
-	I1 & I2 & I3 & I4,
-	S1 & S2 & S3 & S4
->;
-
-function Mixin<
-	A1 extends any[], I1, S1,
-	A2 extends any[], I2, S2,
-	A3 extends any[], I3, S3,
-	A4 extends any[], I4, S4,
-	A5 extends any[], I5, S5,
->(
-	c1: Class<A1, I1, S1>,
-	c2: Class<A2, I2, S2>,
-	c3: Class<A3, I3, S3>,
-	c4: Class<A4, I4, S4>,
-	c5: Class<A5, I5, S5>,
-): Class<
-	Longest<A1, A2, A3, A4, A5>,
-	I1 & I2 & I3 & I4 & I5,
-	S1 & S2 & S3 & S4 & S5
->;
-
-function Mixin<
-	A1 extends any[], I1, S1,
-	A2 extends any[], I2, S2,
-	A3 extends any[], I3, S3,
-	A4 extends any[], I4, S4,
-	A5 extends any[], I5, S5,
-	A6 extends any[], I6, S6,
->(
-	c1: Class<A1, I1, S1>,
-	c2: Class<A2, I2, S2>,
-	c3: Class<A3, I3, S3>,
-	c4: Class<A4, I4, S4>,
-	c5: Class<A5, I5, S5>,
-	c6: Class<A6, I6, S6>,
-): Class<
-	Longest<A1, A2, A3, A4, A5, A6>,
-	I1 & I2 & I3 & I4 & I5 & I6,
-	S1 & S2 & S3 & S4 & S5 & S6
->;
-
-function Mixin<
-	A1 extends any[], I1, S1,
-	A2 extends any[], I2, S2,
-	A3 extends any[], I3, S3,
-	A4 extends any[], I4, S4,
-	A5 extends any[], I5, S5,
-	A6 extends any[], I6, S6,
-	A7 extends any[], I7, S7,
->(
-	c1: Class<A1, I1, S1>,
-	c2: Class<A2, I2, S2>,
-	c3: Class<A3, I3, S3>,
-	c4: Class<A4, I4, S4>,
-	c5: Class<A5, I5, S5>,
-	c6: Class<A6, I6, S6>,
-	c7: Class<A7, I7, S7>,
-): Class<
-	Longest<A1, A2, A3, A4, A5, A6, A7>,
-	I1 & I2 & I3 & I4 & I5 & I6 & I7,
-	S1 & S2 & S3 & S4 & S5 & S6 & S7
->;
-
-function Mixin<
-	A1 extends any[], I1, S1,
-	A2 extends any[], I2, S2,
-	A3 extends any[], I3, S3,
-	A4 extends any[], I4, S4,
-	A5 extends any[], I5, S5,
-	A6 extends any[], I6, S6,
-	A7 extends any[], I7, S7,
-	A8 extends any[], I8, S8,
->(
-	c1: Class<A1, I1, S1>,
-	c2: Class<A2, I2, S2>,
-	c3: Class<A3, I3, S3>,
-	c4: Class<A4, I4, S4>,
-	c5: Class<A5, I5, S5>,
-	c6: Class<A6, I6, S6>,
-	c7: Class<A7, I7, S7>,
-	c8: Class<A8, I8, S8>,
-): Class<
-	Longest<A1, A2, A3, A4, A5, A6, A7, A8>,
-	I1 & I2 & I3 & I4 & I5 & I6 & I7 & I8,
-	S1 & S2 & S3 & S4 & S5 & S6 & S7 & S8
->;
-
-function Mixin<
-	A1 extends any[], I1, S1,
-	A2 extends any[], I2, S2,
-	A3 extends any[], I3, S3,
-	A4 extends any[], I4, S4,
-	A5 extends any[], I5, S5,
-	A6 extends any[], I6, S6,
-	A7 extends any[], I7, S7,
-	A8 extends any[], I8, S8,
-	A9 extends any[], I9, S9,
->(
-	c1: Class<A1, I1, S1>,
-	c2: Class<A2, I2, S2>,
-	c3: Class<A3, I3, S3>,
-	c4: Class<A4, I4, S4>,
-	c5: Class<A5, I5, S5>,
-	c6: Class<A6, I6, S6>,
-	c7: Class<A7, I7, S7>,
-	c8: Class<A8, I8, S8>,
-	c9: Class<A9, I9, S9>,
-): Class<
-	Longest<A1, A2, A3, A4, A5, A6, A7, A8, A9>,
-	I1 & I2 & I3 & I4 & I5 & I6 & I7 & I8 & I9,
-	S1 & S2 & S3 & S4 & S5 & S6 & S7 & S8 & S9
->;
-
-function Mixin<
-	A1 extends any[], I1, S1,
-	A2 extends any[], I2, S2,
-	A3 extends any[], I3, S3,
-	A4 extends any[], I4, S4,
-	A5 extends any[], I5, S5,
-	A6 extends any[], I6, S6,
-	A7 extends any[], I7, S7,
-	A8 extends any[], I8, S8,
-	A9 extends any[], I9, S9,
-	A10 extends any[], I10, S10,
->(
-	c1: Class<A1, I1, S1>,
-	c2: Class<A2, I2, S2>,
-	c3: Class<A3, I3, S3>,
-	c4: Class<A4, I4, S4>,
-	c5: Class<A5, I5, S5>,
-	c6: Class<A6, I6, S6>,
-	c7: Class<A7, I7, S7>,
-	c8: Class<A8, I8, S8>,
-	c9: Class<A9, I9, S9>,
-	c10: Class<A10, I10, S10>,
-): Class<
-	Longest<A1, A2, A3, A4, A5, A6, A7, A8, A9, A10>,
-	I1 & I2 & I3 & I4 & I5 & I6 & I7 & I8 & I9 & I10,
-	S1 & S2 & S3 & S4 & S5 & S6 & S7 & S8 & S9 & S10
->;
-
-function Mixin(...constructors: Class[]) {
+function Mixin<T extends Class[]>(...constructors: T): Mixin<T> {
 	const prototypes = constructors.map(constructor => constructor.prototype);
 
 	// Here we gather up the init functions of the ingredient prototypes, combine them into one init function, and
@@ -207,7 +24,7 @@ function Mixin(...constructors: Class[]) {
 			.map(proto => proto[initFunctionName])
 			.filter(func => typeof func === 'function');
 
-		const combinedInitFunction = function(...args) {
+		const combinedInitFunction = function (...args) {
 			for (let initFunction of initFunctions)
 				initFunction.apply(this, args);
 		};
@@ -279,17 +96,16 @@ const applyPropAndMethodDecorators = (propAndMethodDecorators: PropertyAndMethod
 /**
  * A decorator version of the `Mixin` function.  You'll want to use this instead of `Mixin` for mixing generic classes.
  */
-const mix = (...ingredients: Class[]) =>
-	decoratedClass => {
-		// @ts-ignore
-		const mixedClass = Mixin(...ingredients.concat([decoratedClass]));
+const mix = <T extends Class[]>(...ingredients: T) =>
+	<C extends Class>(decoratedClass: C) => {
+		const mixedClass = Mixin(...ingredients, decoratedClass);
 
 		Object.defineProperty(mixedClass, 'name', {
 			value: decoratedClass.name,
 			writable: false,
 		});
 
-		return mixedClass as any;
+		return mixedClass;
 	};
 
 export { Mixin, mix };
