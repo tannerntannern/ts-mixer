@@ -49,3 +49,36 @@ export type Class<
 	IsAbstract = false,
 > =
 	(abstract new(...args: any[]) => InstanceType) & StaticType;
+
+/**
+ * Returns recursively the longest CtorArgs from a list of classes.
+ */
+export type CtorArgsOf<T extends Class[]> =
+	T extends [] ? [] :
+	T extends [infer C, ...infer R extends Class[]]
+		? C extends Class<infer A>
+			? _Longest<A, CtorArgsOf<R>>
+			: never
+		: never;
+
+/**
+ * Returns recursively the union of the InstanceType from a list of classes.
+ */
+export type InstanceTypeOf<T extends Class[]> =
+	T extends [] ? {} :
+	T extends [infer C, ...infer R extends Class[]]
+		? C extends Class<infer _A, infer I>
+			? I & InstanceTypeOf<R>
+			: never
+		: never;
+
+/**
+ * Returns recursively the union of the StaticTypeOf from a list of classes.
+ */
+export type StaticTypeOf<T extends Class[]> =
+	T extends [] ? {} :
+	T extends [infer C, ...infer R extends Class[]]
+		? C extends Class<infer _A, infer _I, infer S>
+			? S & StaticTypeOf<R>
+			: never
+		: never;
